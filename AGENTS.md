@@ -15,6 +15,16 @@ appear in issues, commits and comments.
   **Amiga 500: OCS only, PAL only, cycle-exact 68000 (fx68k), Kickstart 1.3**.
   512 KB Chip RAM + 512 KB Slow RAM (OSM toggle "Slow RAM (A501)") + 256 KB
   Kickstart, all in FPGA block RAM. No SDRAM, no Fast RAM, no IDE, no AGA/ECS.
+- The Agnus is the 8371 of the early A500 boards and has none of the ECS
+  registers of the 8372A on later boards. Software that needs one of them
+  does not run correctly, and that is intended. The known case is Theme Park
+  (the non-AGA version): it starts its grass blits through `BLTSIZV` and
+  `BLTSIZH` ("big blits", 165 words wide, more than `BLTSIZE` can express)
+  without testing the chipset, so the park ground stays red and scrolling
+  leaves trails, as WinUAE and vAmiga show with an OCS Agnus
+  (`agnus_blitter.v` accepts `BLTSIZH` only with `ecs`). Do not add single
+  ECS features to the OCS chipset: the result would be a machine that was
+  never sold.
 - Kickstart comes from the SD card, `/amiga/kick.rom` (raw 256 KB dump, no
   byte swapping) and is **mandatory**: without it the core stops at a fatal
   error screen (`C_CRTROMTYPE_MANDATORY` in `CORE/vhdl/globals.vhd`).

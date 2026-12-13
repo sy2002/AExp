@@ -28,6 +28,7 @@ __pycache__
 /doc/.venv/
 /site/
 /_site/
+/local/
 build_*.out
 
 # Simulation work products. The runners in CORE/sim work in a temporary
